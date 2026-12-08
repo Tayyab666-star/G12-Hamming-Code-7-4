@@ -1,1 +1,455 @@
 
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.header {
+    background: #172554;
+    color: white;
+    padding: 30px 0;
+    text-align: center;
+}
+
+.header h1 {
+    font-size: 30px;
+    margin-bottom: 5px;
+}
+
+.header p {
+    color: #cbd5e1;
+}
+
+.panel {
+    background: white;
+    padding: 25px;
+    margin: 25px 0;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+}
+
+.panel h2 {
+    font-size: 21px;
+    margin-bottom: 12px;
+    color: #172554;
+}
+
+.panel > p {
+    color: #64748b;
+    margin-bottom: 18px;
+}
+
+.input-group {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.input-group div {
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group label {
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.input-group input:focus {
+    outline: 2px solid #2563eb;
+    border-color: #2563eb;
+}
+
+.button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.btn {
+    border: none;
+    border-radius: 6px;
+    padding: 11px 20px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn:hover:not(:disabled) {
+    opacity: 0.85;
+    transform: translateY(-1px);
+}
+
+.btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.primary {
+    background: #2563eb;
+    color: white;
+}
+
+.secondary {
+    background: #64748b;
+    color: white;
+}
+
+.success {
+    background: #16a34a;
+    color: white;
+}
+
+/* Messages */
+
+.message {
+    margin: 12px 0;
+    font-size: 14px;
+}
+
+.good {
+    color: #15803d;
+}
+
+.error {
+    color: #dc2626;
+}
+
+/* Section Heading */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.badge {
+    background: #e2e8f0;
+    color: #334155;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.badge.ready {
+    background: #dcfce7;
+    color: #166534;
+}
+
+/* Colour Legend */
+
+.legend {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.legend span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.legend-color {
+    width: 15px;
+    height: 15px;
+    border-radius: 3px;
+}
+
+.parity-color {
+    background: #2563eb;
+}
+
+.data-color {
+    background: #16a34a;
+}
+
+/* Seven Bit Visualization */
+
+.bit-display {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.bit-card {
+    border-radius: 8px;
+    overflow: hidden;
+    text-align: center;
+}
+
+.bit-card button {
+    width: 100%;
+    height: 125px;
+    border: none;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: 0.2s;
+}
+
+.bit-card button:hover {
+    filter: brightness(0.88);
+    transform: scale(1.03);
+}
+
+.bit-card.parity button {
+    background: #2563eb;
+}
+
+.bit-card.data button {
+    background: #16a34a;
+}
+
+.bit-number {
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.bit-value {
+    font-size: 32px;
+    font-weight: bold;
+}
+
+.bit-name {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.bit-card small {
+    font-size: 9px;
+    opacity: 0.9;
+}
+
+.bit-card.error-bit button {
+    outline: 4px solid #ef4444;
+    outline-offset: -4px;
+}
+
+.empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 35px 10px;
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 8px;
+    color: #64748b;
+}
+
+/* Code Output */
+
+.code-output {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.code-output div {
+    background: #f1f5f9;
+    padding: 15px;
+    border-radius: 7px;
+    text-align: center;
+}
+
+.code-output h3 {
+    font-size: 14px;
+    color: #475569;
+}
+
+.code-output p {
+    font-size: 23px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    color: #172554;
+    overflow-wrap: anywhere;
+}
+
+.hint {
+    margin-top: 15px;
+    font-size: 13px;
+    color: #64748b;
+}
+
+/* Error Detection Result */
+
+.result-box {
+    background: #f1f5f9;
+    padding: 15px;
+    margin-top: 20px;
+    border-radius: 7px;
+    border-left: 4px solid #64748b;
+}
+
+.success-result {
+    background: #f0fdf4;
+    border-left-color: #16a34a;
+    color: #166534;
+}
+
+.error-result {
+    background: #fef2f2;
+    border-left-color: #dc2626;
+    color: #991b1b;
+}
+
+/* Process Explanation */
+
+.steps {
+    margin-top: 20px;
+}
+
+.steps h3 {
+    margin-bottom: 10px;
+    color: #172554;
+}
+
+.steps ol {
+    padding-left: 25px;
+}
+
+.steps li {
+    margin-bottom: 8px;
+    color: #475569;
+}
+
+/* Test Table */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+th,
+td {
+    border: 1px solid #e2e8f0;
+    padding: 12px;
+    text-align: left;
+    font-size: 13px;
+}
+
+th {
+    background: #172554;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+.pass {
+    color: #15803d;
+    font-weight: bold;
+}
+
+.fail {
+    color: #dc2626;
+    font-weight: bold;
+}
+
+/* Footer */
+
+footer {
+    background: #172554;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 35px;
+    font-size: 13px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 700px) {
+    .container {
+        width: 94%;
+    }
+
+    .header h1 {
+        font-size: 23px;
+    }
+
+    .panel {
+        padding: 18px;
+    }
+
+    .bit-display {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .bit-card button {
+        height: 110px;
+    }
+
+    .input-group {
+        gap: 8px;
+    }
+
+    .code-output {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 400px) {
+    .bit-display {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .input-group {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .button-group {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+}
+
