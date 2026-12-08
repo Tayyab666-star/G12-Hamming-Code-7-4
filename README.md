@@ -1,3 +1,4 @@
+
 # Hamming Code Tool
 
 A browser based Hamming Code simulator designed to demonstrate how four bit binary data is converted into a seven-bit Hamming Code, how transmission errors are introduced, and how those errors are detected and corrected.
