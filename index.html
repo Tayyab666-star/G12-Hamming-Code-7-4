@@ -1,41 +1,188 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>G12 Hamming Code Tool</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hamming Code (7,4) Simulator</title>
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
 
-    <h1>Hamming Code (7,4) Tool</h1>
+    <header class="header">
+        <div class="container">
+            <h1>Hamming Code (7,4) Simulator</h1>
+            <p>Encoding, Error Detection and Error Correction</p>
+        </div>
+    </header>
 
-    <h2>Enter Four Data Bits</h2>
+    <main class="container">
 
-    <input type="text" id="d1" maxlength="1" placeholder="D1">
-    <input type="text" id="d2" maxlength="1" placeholder="D2">
-    <input type="text" id="d3" maxlength="1" placeholder="D3">
-    <input type="text" id="d4" maxlength="1" placeholder="D4">
+        <!-- Input Section -->
+        <section class="panel">
+            <h2>1. Enter Data Bits</h2>
+            <p>Enter four binary digits (0 or 1).</p>
 
-    <br><br>
+            <form id="encode-form">
+                <div class="input-group">
+                    <div>
+                        <label for="d1">D1</label>
+                        <input type="text" id="d1" maxlength="1"
+                               placeholder="0" required>
+                    </div>
 
-    <button onclick="generateCode()">Generate Code</button>
+                    <div>
+                        <label for="d2">D2</label>
+                        <input type="text" id="d2" maxlength="1"
+                               placeholder="0" required>
+                    </div>
 
-    <h2>Generated Hamming Code</h2>
+                    <div>
+                        <label for="d3">D3</label>
+                        <input type="text" id="d3" maxlength="1"
+                               placeholder="0" required>
+                    </div>
 
-    <div id="code"></div>
+                    <div>
+                        <label for="d4">D4</label>
+                        <input type="text" id="d4" maxlength="1"
+                               placeholder="0" required>
+                    </div>
+                </div>
 
-    <p>Blue: Parity Bits | Green: Data Bits</p>
+                <div id="input-message" class="message">
+                    Enter exactly four binary digits (0 or 1).
+                </div>
 
-    <h2>Error Simulation</h2>
-    <p>Click any bit above to change its value.</p>
+                <div class="button-group">
+                    <button type="submit" class="btn primary">
+                        Generate Hamming Code
+                    </button>
 
-    <button onclick="detectError()">Detect Error</button>
-    <button onclick="correctError()">Correct Error</button>
+                    <button type="button" id="reset-button"
+                            class="btn secondary">
+                        Reset
+                    </button>
+                </div>
+            </form>
+        </section>
 
-    <h2>Result</h2>
+        <!-- Visualization Section -->
+        <section class="panel">
+            <div class="section-heading">
+                <h2>2. Seven-Bit Visualization</h2>
+                <span id="state-badge" class="badge">
+                    Not generated
+                </span>
+            </div>
 
-    <p id="result"></p>
+            <div class="legend">
+                <span>
+                    <i class="legend-color parity-color"></i>
+                    Parity Bits
+                </span>
 
-    <script src="script.js"></script>
+                <span>
+                    <i class="legend-color data-color"></i>
+                    Data Bits
+                </span>
+            </div>
+
+            <div id="bit-display" class="bit-display">
+                <p class="empty-state">
+                    Your seven-bit code will appear here.
+                </p>
+            </div>
+
+            <div class="code-output">
+                <div>
+                    <h3>Original Code</h3>
+                    <p id="original-code">—</p>
+                </div>
+
+                <div>
+                    <h3>Received Code</h3>
+                    <p id="received-code">—</p>
+                </div>
+            </div>
+
+            <p class="hint">
+                Click any coloured bit to simulate a transmission error.
+            </p>
+        </section>
+
+        <!-- Error Detection Section -->
+        <section class="panel">
+            <h2>3. Error Detection and Correction</h2>
+
+            <p>
+                Detect errors using parity checks and calculate
+                the syndrome to identify the incorrect bit.
+            </p>
+
+            <div class="button-group">
+                <button type="button" id="detect-button"
+                        class="btn primary" disabled>
+                    Detect Error
+                </button>
+
+                <button type="button" id="correct-button"
+                        class="btn success" disabled>
+                    Correct Error
+                </button>
+            </div>
+
+            <div id="result" class="result-box">
+                Generate a code to begin.
+            </div>
+
+            <div id="steps" class="steps"></div>
+        </section>
+
+        <!-- Test Cases Section -->
+        <section class="panel">
+            <h2>4. Feature 2 Testing</h2>
+
+            <p>
+                Execute five test cases to verify bit positions,
+                bit values and colour classifications.
+            </p>
+
+            <button type="button" id="run-tests" class="btn primary">
+                Run 5 Tests
+            </button>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Test ID</th>
+                            <th>Test Input</th>
+                            <th>Expected Result</th>
+                            <th>Actual Result</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="test-results">
+                        <tr>
+                            <td colspan="5">
+                                Click Run 5 Tests to execute test cases.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="test-summary" class="message"></div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Hamming Code (7,4) Simulator | Computer Science Project</p>
+    </footer>
 
 </body>
 </html>
